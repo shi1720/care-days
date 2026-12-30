@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan a shelter care fund and rehearse a sponsor pledge.">
+  <title>Care Days · Shelter fundraiser planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">+</span> Care Days</a>
+      <span class="mode"><span aria-hidden="true"></span> Sandbox</span>
+    </div>
+  </header>
+  <main class="frame" id="top">
+    <div class="intro">
+      <h1>Build a shelter care fund</h1>
+      <p>Estimate a care budget for one animal’s first 30 days, then test how sponsor pledges cover it.</p>
+    </div>
+    <div class="workspace">
+      <form class="card intake" id="intake">
+        <h2>Intake and care costs</h2>
+        <div class="fields">
+          <label>Species<select id="species"><option>Dog</option><option>Cat</option></select></label>
+          <label>Age in years<input id="age" type="number" value="2" min="0" max="25" step="0.01" required></label>
+          <label>Intake type<select id="intake-type"><option>Stray</option><option>Owner Surrender</option><option>Public Assist</option><option>Other</option></select></label>
+          <label>Intake condition<select id="condition"><option>Normal</option><option>Injured</option><option>Sick</option><option>Nursing</option><option>Other</option></select></label>
+          <label>Intake month<select id="month"><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></label>
+        </div>
+        <div class="fields costs">
+          <label>Daily cost <small>RM</small><input id="daily" type="number" value="18" min="1" max="10000" step=".01" required></label>
+          <label>One-time costs <small>RM</small><input id="one-time" type="number" value="45" min="0" max="10000" step=".01" required></label>
+        </div>
+        <button type="submit" class="primary" id="calculate">Update care plan</button>
+        <p class="hint">Costs are examples until you enter your shelter’s figures.</p>
+      </form>
+
+      <section class="card outcome" aria-labelledby="forecast-title">
+        <h2 id="forecast-title">Campaign goal</h2>
+        <div class="goal" id="goal" aria-live="polite">—</div>
+        <div class="breakdown">
+          <div><span>Estimated care days</span><strong id="days">—</strong></div>
+          <div><span>Daily care total</span><strong id="variable">—</strong></div>
+          <div><span>One-time care total</span><strong id="fixed">—</strong></div>
+        </div>
+        <p class="interpretation" id="range"></p>
+        <div class="actions">
+          <button type="button" id="save" class="secondary">Download campaign brief</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card pledge" aria-labelledby="pledge-title">
+      <div class="pledge-grid">
+        <div>
+          <h2 id="pledge-title">Test a sponsor pledge</h2>
+          <p class="hint">Pledges are simulated and stored for this visit. No payment details or money are collected.</p>
+          <form id="pledge-form">
+            <label>Pledge amount <small>RM</small><input id="pledge-amount" type="number" min="1" max="100000" step=".01" value="100" required></label>
+            <button type="submit" class="primary">Simulate pledge</button>
+          </form>
+        </div>
+        <div class="pledge-summary">
+          <div class="balance" aria-live="polite">
+            <strong id="raised">—</strong>
+            <span id="remaining">—</span>
+          </div>
+          <progress id="progress" aria-label="Share of campaign covered by simulated pledges" value="0" max="1"></progress>
+          <div class="pledge-history">
+            <span id="pledge-count" aria-live="polite">0 pledges</span>
+            <button type="button" id="clear" class="text-button" disabled>Clear simulation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <details class="method">
+      <summary>What the estimate uses</summary>
+      <p>The model estimates recorded shelter episode days during the first 30 days after intake, using City of Austin animal shelter records. The episode can include time outside the facility. Budget figures use the costs entered above. The model has not been validated on Malaysian shelter outcomes or donation behavior.</p>
+      <p><a href="https://data.austintexas.gov/Health-and-Community-Services/Austin-Animal-Center-Intakes-10-01-2013-to-05-05-2/wter-evkm">Austin intake data</a> · <a href="https://data.austintexas.gov/Health-and-Community-Services/Austin-Animal-Center-Outcomes-10-01-2013-to-05-05-/9t4d-g238">Austin outcome data</a></p>
+    </details>
+    <p id="status" class="status" role="status"></p>
+  </main>
+</body>
+</html>

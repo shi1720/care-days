@@ -1,0 +1,106 @@
+{
+  "training_rows": 111726,
+  "tuning_rows": 9472,
+  "offset_rows": 4305,
+  "calibration_rows": 4011,
+  "test_rows": 12280,
+  "tuning": {
+    "mean": {
+      "n": 9472,
+      "mae_days": 9.892655899757429,
+      "rmse_days": 11.76479755543782,
+      "mean_error_days": -2.8448956482986265
+    },
+    "tree": {
+      "n": 9472,
+      "mae_days": 9.241603351594899,
+      "rmse_days": 11.379384780639107,
+      "mean_error_days": -2.898258471597226
+    },
+    "forest": {
+      "n": 9472,
+      "mae_days": 9.230507141614037,
+      "rmse_days": 11.360027502955933,
+      "mean_error_days": -2.9141102265041607
+    }
+  },
+  "test_mean": {
+    "n": 12280,
+    "mae_days": 10.701969216283983,
+    "rmse_days": 11.636684299054261,
+    "mean_error_days": 0.49674795165616453
+  },
+  "test_model": {
+    "n": 12280,
+    "mae_days": 9.934921361040951,
+    "rmse_days": 11.29722700277388,
+    "mean_error_days": 0.2603651911936494
+  },
+  "test_error_by_group": {
+    "animal_type": {
+      "Cat": {
+        "n": 6795,
+        "mae_days": 10.008418376134085,
+        "rmse_days": 11.210664066486977,
+        "mean_error_days": 1.3732497035509765
+      },
+      "Dog": {
+        "n": 5485,
+        "mae_days": 9.843870820009439,
+        "rmse_days": 11.40355284621923,
+        "mean_error_days": -1.1183130697850263
+      }
+    },
+    "intake_type": {
+      "Abandoned": {
+        "n": 423,
+        "mae_days": 9.755721644053336,
+        "rmse_days": 11.416492235710717,
+        "mean_error_days": -1.5831898455246343
+      },
+      "Owner Surrender": {
+        "n": 1835,
+        "mae_days": 10.522636651521546,
+        "rmse_days": 11.786468650259337,
+        "mean_error_days": 2.31969666269333
+      },
+      "Public Assist": {
+        "n": 719,
+        "mae_days": 9.382042995824607,
+        "rmse_days": 10.787247159583613,
+        "mean_error_days": 0.01693135922160085
+      },
+      "Stray": {
+        "n": 9303,
+        "mae_days": 9.869873899667676,
+        "rmse_days": 11.231517906610142,
+        "mean_error_days": -0.0431950092236544
+      }
+    }
+  },
+  "test_cohort_mean_days": {
+    "model": {
+      "n": 86,
+      "mae_days": 3.120101914962676,
+      "rmse_days": 4.114484825422223,
+      "mean_error_days": 0.712098068776148
+    },
+    "baseline": {
+      "n": 86,
+      "mae_days": 2.630511735792871,
+      "rmse_days": 3.485348655570529,
+      "mean_error_days": 1.0777516757290706
+    }
+  },
+  "prediction_offset_days": 3.063837714507448,
+  "test_80_interval_coverage": 0.8449511400651466,
+  "model_type": "forest",
+  "radius_days": 16.995556379171248,
+  "seed": 1720,
+  "horizon_days": 30,
+  "sklearn_version": "1.5.0",
+  "data_shas": {
+    "intakes": "84527ae014a86e2333f11617da5a9aba3971a7cb46f9e955e7c1bf5081451eec",
+    "outcomes": "0bac578a6123a7f3e6f3c3693039a9351bce3eacdc0ac31248aadd073737cf9b"
+  }
+}
